@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本史探究 小テスト：江戸幕府の支配体制</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: linear-gradient(135deg, #064e3b 0%, #0f766e 45%, #1e3a8a 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col justify-between min-h-screen p-3 md:p-6">
+
+    <!-- Header -->
+    <header class="max-w-3xl mx-auto w-full text-center my-3">
+        <div class="inline-flex items-center gap-1.5 bg-amber-300 text-amber-950 text-xs font-extrabold px-3 py-1 rounded-full mb-2 shadow">
+            <i class="fa-solid fa-scroll"></i> 高校日本史探究 プリントNo.31 完全網羅
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-wide flex items-center justify-center gap-2">
+            <span>江戸幕府の支配体制 マスタークイズ</span>
+        </h1>
+        <p class="text-teal-100 text-xs md:text-sm mt-1">幕藩体制の成立・大名・朝廷・宗教統制から、身分制度・農民・町人支配と税制まで完全攻略！</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-2xl mx-auto w-full flex-grow flex items-center justify-center">
+
+        <!-- START SCREEN -->
+        <div id="start-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center transition-all duration-300">
+            <div class="text-5xl text-teal-800 mb-3 flex justify-center gap-3">
+                <i class="fa-solid fa-torii-gate"></i><i class="fa-solid fa-landmark"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-2">江戸幕府の支配体制 全20問クイズ</h2>
+            <p class="text-gray-600 text-xs md:text-sm mb-5 leading-relaxed">
+                プリントNo.31の全範囲を網羅した4択小テストです。<br>
+                幕藩体制の成立・旗本と御家人・親藩・譜代・外様、武家諸法度（元和令・寛永令）・参勤交代・幕府職制と藩体制、禁中並公家諸法度・紫衣事件・宗教統制（本末制度・寺請制度・修験道・陰陽道）、身分制・村方三役・五人組・貢租（本途物成・小物成・高掛物・助郷役）・農民統制令・町人支配（地主・家持・地借・店借・運上・冥加）まで徹底出題！
+            </p>
+
+            <div class="bg-teal-50/90 rounded-2xl p-4 mb-6 text-left border border-teal-200">
+                <h3 class="font-bold text-teal-900 text-xs md:text-sm mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-star text-amber-500"></i> このクイズの特徴
+                </h3>
+                <ul class="text-xs text-teal-950 space-y-1.5">
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> Web Audio APIによる正解・不正解のBGM効果音付き（消音切替可）</li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> <b>出題順・正解の選択肢番号（1〜4番）は毎回完全ランダムシャッフル！</b></li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> 試験後に復習できる「プリント31要点まとめ」カード付き</li>
+                </ul>
+            </div>
+
+            <button onclick="startQuiz()" class="pulse-animation w-full bg-gradient-to-r from-teal-800 to-blue-800 hover:from-teal-700 hover:to-blue-700 text-white font-black text-lg py-3.5 px-8 rounded-2xl shadow-lg hover:shadow-teal-500/40 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i> テストを開始する！
+            </button>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-screen" class="glass-card rounded-3xl p-5 md:p-7 shadow-2xl w-full hidden transition-all duration-300">
+            <!-- Progress & Stats -->
+            <div class="flex justify-between items-center mb-3 pb-3 border-b border-gray-200">
+                <div class="flex items-center gap-2">
+                    <span id="question-number" class="bg-teal-800 text-white text-xs font-bold px-3 py-1 rounded-full">Q.1 / 20</span>
+                    <span id="combo-badge" class="hidden bg-amber-500 text-white text-xs font-bold px-2 py-0.5 rounded-full animate-bounce">
+                        <i class="fa-solid fa-fire"></i> <span id="combo-count">0</span> コンボ!
+                    </span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="効果音オン/オフ" class="text-gray-500 hover:text-teal-800 text-sm px-2 py-1 rounded-lg bg-gray-100">
+                        <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <div class="text-sm font-bold text-gray-600">
+                        スコア: <span id="current-score" class="text-teal-800 font-black text-lg">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-2 mb-5 overflow-hidden">
+                <div id="progress-bar" class="bg-amber-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="mb-5">
+                <span id="question-category" class="text-xs font-bold text-teal-800 tracking-wider uppercase">江戸幕府の支配体制 (No.31)</span>
+                <h3 id="question-text" class="text-base md:text-lg font-bold text-gray-800 mt-1 leading-snug whitespace-pre-line">
+                    問題文がここに入ります。
+                </h3>
+            </div>
+
+            <!-- Options -->
+            <div id="options-container" class="space-y-2.5 mb-5">
+                <!-- Option buttons generated by JS -->
+            </div>
+
+            <!-- Feedback Area (Explanation) -->
+            <div id="explanation-card" class="hidden bg-slate-800 text-white rounded-2xl p-4 mb-4 border border-slate-700">
+                <div class="flex items-center gap-2 mb-1">
+                    <span id="result-icon" class="text-xl"></span>
+                    <h4 id="result-text" class="font-extrabold text-sm md:text-base">正解！</h4>
+                </div>
+                <p id="explanation-text" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                    解説文がここに入ります。
+                </p>
+            </div>
+
+            <!-- Next Button -->
+            <button id="next-btn" onclick="nextQuestion()" class="hidden w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                次へ進む <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center hidden transition-all duration-300">
+            <div id="result-badge" class="inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-1">テスト結果</h2>
+            <p id="result-rank" class="text-xs md:text-sm font-bold text-teal-800 mb-4">ランク判定中...</p>
+
+            <div class="bg-teal-50/90 rounded-2xl p-5 mb-5 border border-teal-200">
+                <div class="text-xs text-teal-900 font-bold uppercase tracking-wider mb-1">最終スコア</div>
+                <div class="text-4xl md:text-5xl font-black text-teal-950 mb-1">
+                    <span id="final-score">0</span> <span class="text-base font-normal text-teal-900">/ 100 点</span>
+                </div>
+                <p id="correct-count-text" class="text-xs text-teal-950">20問中 0問 正解</p>
+            </div>
+
+            <div id="result-comment" class="bg-white p-4 rounded-xl border border-gray-200 text-xs md:text-sm text-gray-700 mb-5 text-left leading-relaxed">
+                コメント
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="startQuiz()" class="flex-1 bg-teal-800 hover:bg-teal-700 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-rotate-right"></i> もう一度挑戦
+                </button>
+                <button onclick="toggleMnemonicsModal()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-lightbulb"></i> プリント31要点まとめ
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-3xl mx-auto w-full text-center mt-4 text-teal-100/80 text-xs">
+        高校日本史探究 授業プリントNo.31「江戸幕府の支配体制」対応クイズアプリ
+    </footer>
+
+    <!-- Mnemonics Modal (暗記ポイント) -->
+    <div id="mnemonics-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button onclick="toggleMnemonicsModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-black text-gray-800 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-key text-teal-800"></i> 江戸幕府の支配体制（No.31）要点まとめ
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">プリント31の最重要ポイントを一気に整理しよう！</p>
+
+            <div class="space-y-2.5 text-xs text-gray-700">
+                <div class="p-3 bg-teal-50 rounded-xl border border-teal-200">
+                    <span class="font-bold text-teal-900 block mb-1">🏯 1. 幕藩体制の成立と幕府の権力基盤・機構</span>
+                    <ul class="list-disc list-inside space-y-1 text-teal-950">
+                        <li><b>成立過程</b>：1590年<b>関東移封</b> → 1600年<b>関ヶ原の戦い</b> → 1603年<b>江戸幕府開設</b>（征夷大将軍・国絵図と郷帳作成）→ 1605年<b>徳川秀忠</b>（将軍職世襲化）→ 1614〜15年<b>大坂冬の陣・夏の陣</b>（豊臣氏滅亡）。</li>
+                        <li><b>軍事・経済基盤</b>：直参である<b>旗本</b>（約5000人・将軍に御目見以上）と<b>御家人</b>（約17000人・御目見以下）、<b>幕領（天領）</b>約400万石・旗本知行地約300万石、重要都市（江戸・京都・大坂・長崎・堺など）と鉱山（佐渡金山など）の直轄、貨幣鋳造権独占（慶長金銀・寛永通宝）。</li>
+                        <li><b>幕府機構</b>：3代<b>家光</b>期に整備。大老（非常設）・<b>老中</b>・若年寄・<b>大目付</b>（大名監察）・目付（旗本・御家人監察）、<b>三奉行</b>（寺社・町・勘定奉行）と最高裁判機関の<b>評定所</b>。遠国役人（京都所司代・大坂城代・長崎奉行など）と郡代・代官。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-blue-50 rounded-xl border border-blue-200">
+                    <span class="font-bold text-blue-900 block mb-1">📜 2. 大名・朝廷・宗教の統制</span>
+                    <ul class="list-disc list-inside space-y-1 text-blue-950">
+                        <li><b>大名統制</b>：1万石以上。<b>親藩</b>（御三家＝尾張・紀伊・水戸など）・<b>譜代</b>（三河以来）・<b>外様</b>（関ヶ原以降）。1615年<b>一国一城令</b>と<b>武家諸法度（元和令：崇伝起草）</b>、1635年<b>武家諸法度（寛永令：林羅山起草）</b>で<b>参勤交代</b>（毎年夏4月中・1年交替・妻子江戸居住）義務化・500石以上の大船建造禁止。改易・減封・転封（「鉢植え大名」）、軍役・お手伝い普請。藩は<b>地方知行制</b>から17世紀半ばに<b>俸禄制度</b>へ移行。</li>
+                        <li><b>朝廷統制</b>：<b>京都所司代</b>と<b>武家伝奏</b>、1615年<b>禁中並公家諸法度</b>（「天子諸芸能の事、第一御学問也」「武家の官位は公家当官の外たるべき事」など全17条）、1627〜29年<b>紫衣事件</b>（沢庵ら処罰・後水尾天皇譲位→明正天皇即位）。</li>
+                        <li><b>宗教統制</b>：<b>本山・末寺制度（本末制度）</b>、<b>寺請制度</b>（キリスト教と日蓮宗<b>不受布施派</b>の禁止・<b>宗門改め</b>・宗旨人別帳・寺請証文）、1665年<b>諸宗寺院法度・諸社禰宜神主法度</b>。修験道は天台系・本山派（<b>聖護院</b>）と真言系・当山派（<b>醍醐寺</b>）、陰陽道は<b>土御門家</b>（安倍氏）が統括。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
+                    <span class="font-bold text-amber-900 block mb-1">🌾 3. 身分制と農民・町人支配および税制</span>
+                    <ul class="list-disc list-inside space-y-1 text-amber-950">
+                        <li><b>身分制度</b>：武士（苗字・帯刀、切捨御免の特権）と被支配者（百姓・町人）、身分的周縁（僧侶・神職・修験者・陰陽師・儒者・医者・芸能者）および差別された人々（<b>かわた〔長吏・えた〕</b>・<b>非人</b>）。</li>
+                        <li><b>農民支配と税制</b>：郡代・代官のもとで<b>村方三役</b>（<b>名主〔庄屋・肝煎〕・組頭・百姓代</b>）と<b>本百姓</b>（高持百姓）が<b>村法</b>・<b>五人組</b>・<b>村請制</b>で自治運営（水呑百姓は小作農、名子・被官は隷属農民）。貢租は<b>本途物成</b>（田畑・屋敷地への米納年貢：検見法→享保期以降<b>定免法</b>）、<b>小物成</b>（副業・山河収益への雑税）、<b>高掛物</b>（村高への付加税）、<b>国役</b>、<b>伝馬役・助郷役</b>。寛永の飢饉を背景に1643年<b>田畑永代売買の禁止令</b>・田畑勝手作りの禁、1649年<b>慶安の触書</b>、1673年<b>分地制限令</b>。</li>
+                        <li><b>町人支配</b>：町奉行のもと江戸は<b>町年寄</b>—名主、大坂は<b>惣年寄</b>—町年寄が<b>町法</b>で運営。地主・家持が町政に参加して<b>町人足役</b>を負担（地借・店借は参加権なし）。地子は原則免除され、営業に対して<b>運上</b>（定率税）・<b>冥加</b>（免許料・献納金）を課税。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button onclick="toggleMnemonicsModal()" class="w-full mt-5 bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm">
+                閉じる
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Sound & Quiz Logic -->
+    <script>
+        // ==========================================
+        // Web Audio API Sound Effects & BGM System
+        // ==========================================
+        class SoundManager {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playTone(freq, type, startTime, duration, volume = 0.2) {
+                if (!this.enabled || !this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, startTime);
+
+                gain.gain.setValueAtTime(volume, startTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(startTime);
+                osc.stop(startTime + duration);
+            }
+
+            // 正解ファンファーレチャイム
+            playCorrect() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                this.playTone(523.25, 'triangle', now, 0.14, 0.25);        // C5
+                this.playTone(659.25, 'triangle', now + 0.08, 0.14, 0.25); // E5
+                this.playTone(783.99, 'triangle', now + 0.16, 0.14, 0.25); // G5
+                this.playTone(1046.50, 'sine', now + 0.24, 0.4, 0.28);     // C6
+            }
+
+            // 不正解ブザー音
+            playWrong() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                this.playTone(155.56, 'sawtooth', now, 0.2, 0.2);          // D#3
+                this.playTone(130.81, 'sawtooth', now + 0.18, 0.35, 0.22); // C3
+            }
+
+            // テスト完了ファンファーレ
+            playFinish() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                notes.forEach((freq, i) => {
+                    this.playTone(freq, 'triangle', now + i * 0.11, i === notes.length - 1 ? 0.5 : 0.16, 0.22);
+                });
+            }
+        }
+
+        const sound = new SoundManager();
+
+        function toggleSound() {
+            sound.enabled = !sound.enabled;
+            const icon = document.getElementById('sound-icon');
+            if (sound.enabled) {
+                icon.className = 'fa-solid fa-volume-high text-teal-800';
+                sound.init();
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-gray-400';
+            }
+        }
+
+        // ==========================================
+        // Master Quiz Data (20 Questions - Sheet No.31)
+        // ==========================================
+        const rawQuizData = [
+            {
+                category: "1. 江戸幕府の成立過程 (No.31)",
+                question: "徳川家康が江戸幕府を開き、豊臣氏を滅ぼして幕藩体制を確立するまでの過程に関する説明として、誤っているものはどれか？",
+                correctAnswer: "1603年に徳川家康が征夷大将軍に就任すると同時に、大坂冬の陣・夏の陣を起こして豊臣秀頼を滅ぼした。",
+                dummyAnswers: [
+                    "1590年の小田原攻め後、豊臣秀吉の命で旧北条氏領の関東へ移封され、江戸を本拠とした。",
+                    "1600年の関ヶ原の戦いで石田三成・毛利輝元らの西軍を破って天下の実権を握り、豊臣秀頼は摂津・河内・和泉の60余万石の一大名となった。",
+                    "1605年に将軍職を子の徳川秀忠に譲って将軍職が徳川氏の世襲であることを明示し、1614年の大坂冬の陣・1615年の大坂夏の陣で豊臣氏を滅亡させた。"
+                ],
+                explanation: "幕府開設は1603年、大坂冬の陣は1614年・大坂夏の陣は1615年です！1603年の幕府開設時には全国大名に国絵図・郷帳の提出を命じました。"
+            },
+            {
+                category: "2. 幕府の権力基盤（軍事力・経済力） (No.31)",
+                question: "江戸幕府が全国の大名を圧倒する強大な権力基盤に関する説明として、誤っているものはどれか？",
+                correctAnswer: "将軍直属の家臣団のうち、知行地を与えられ将軍への御目見（おめみえ）を許された下級家臣を「御家人」、蔵米取りの上級家臣を「旗本」と呼んだ。",
+                dummyAnswers: [
+                    "将軍直属の家臣団である直参（じきさん）は、将軍への御目見以上の「旗本」（約5000人）と、御目見以下の「御家人」（約17000人）に分かれていた。",
+                    "経済基盤として、約400万石の幕領（天領）と約300万石の旗本知行地を合わせた約700万石を保有していた。",
+                    "江戸・京都・大坂・長崎・堺などの重要都市や佐渡金山などの主要鉱山を直轄とし、慶長金銀・寛永通宝などの貨幣鋳造権を独占した。"
+                ],
+                explanation: "直参のうち将軍に御目見（謁見）できる上級家臣が「旗本」（約5000人）、御目見できない下級家臣が「御家人」（約17000人）です！"
+            },
+            {
+                category: "3. 大名の分類と配置（親藩・譜代・外様） (No.31)",
+                question: "江戸時代における「大名」の定義と分類・配置に関する説明として、誤っているものはどれか？",
+                correctAnswer: "大名とは徳川氏に臣従して5000石以上の領地をもつ武士を指し、そのうち江戸や京都など政治・軍事の要衝には有力な外様大名が配置された。",
+                dummyAnswers: [
+                    "大名とは徳川氏に臣従し、1万石以上の領地をもつ武士を指し、親藩・譜代・外様の3つに分類された。",
+                    "徳川氏の一門である親藩のうち、尾張・紀伊・水戸の三家は「御三家」と呼ばれ、将軍家に世嗣がない場合に継嗣を出す資格をもった。",
+                    "三河時代以来の譜代大名は江戸周辺や畿内・東海道など戦略上の要衝に配置され、関ヶ原の戦い以降に臣従した外様大名は東北や中国・四国・九州など遠隔地に多く配置された。"
+                ],
+                explanation: "大名は「1万石以上」の領地をもつ武士です。また、江戸周辺や東海道・畿内などの重要拠点には譜代大名・親藩が配置され、外様大名は遠隔地に配置されました。"
+            },
+            {
+                category: "4. 大名統制と武家諸法度（元和令・寛永令） (No.31)",
+                question: "江戸幕府が発布した『武家諸法度』および大名統制策に関する説明として、誤っているものはどれか？",
+                correctAnswer: "1615年の武家諸法度（元和令）は林羅山が起草し、大名の参勤交代（毎年4月交替）と500石以上の大船建造禁止を初めて明文化した。",
+                dummyAnswers: [
+                    "1615年に一国一城令を出して大名の居城以外の城郭を破却させるとともに、以心崇伝が起草した武家諸法度（元和令）を秀忠の名で発布した。",
+                    "1635年に3代将軍家光が出した武家諸法度（寛永令）は林羅山が起草し、参勤交代の制度化（毎年夏4月中交替）や500石以上の大船建造禁止を定めた。",
+                    "幕府は城郭や河川の工事を大名に負担させる「お手伝い普請」や軍役を課したほか、法令違反や世嗣断絶を理由に改易・減封・転封を行い、大名を「鉢植え大名」と化させた。"
+                ],
+                explanation: "1615年の「元和令」は以心崇伝の起草で居城の無断修築や私婚の禁止などを定め、1635年の「寛永令」（林羅山起草）で「参勤交代の義務化」と「500石以上の大船建造禁止」が定められました！"
+            },
+            {
+                category: "5. 幕府の統治組織（三奉行・評定所・監察機関） (No.31)",
+                question: "3代将軍徳川家光の時代に整備された江戸幕府の職制に関する説明として、正しいものはどれか？",
+                correctAnswer: "寺社奉行・町奉行・勘定奉行の三奉行と老中らが合議する幕府の最高政務・裁判機関として「評定所」が設けられ、重要役職には譜代大名や旗本が複数名任じられて月番制・合議制をとった。",
+                dummyAnswers: [
+                    "老中は将軍の補佐役として常に1名だけ置かれ、外様大名の中から交代で任命された。",
+                    "大目付は旗本・御家人の監察を担当し、目付は全国の大名の監察を担当した。",
+                    "勘定奉行は全国の寺院・神社および寺社領の支配を統括し、寺社奉行は幕領の年貢徴収と財政を担当した。"
+                ],
+                explanation: "幕府職制は①譜代大名・旗本からの任用、②複数任用による月番制・合議制が特徴です。大目付は大名監察、目付は旗本・御家人監察、三奉行（寺社・町・勘定）と老中らが評定所を構成しました。"
+            },
+            {
+                category: "6. 藩体制と知行制度の変化 (No.31)",
+                question: "大名の領地とその支配機構である「藩体制」に関する説明として、正しいものはどれか？",
+                correctAnswer: "17世紀半ばになると、家臣に領地を与えて直接支配を認める「地方知行制」から、藩の蔵入地の年貢米を俸禄（蔵米）として支給する「俸禄制度」へ移行し、藩士の城下町集住と官僚化が進んだ。",
+                dummyAnswers: [
+                    "江戸時代の藩はすべて幕府の代官が直接統治しており、大名自身が家老や郡奉行・町奉行を任命する権限はなかった。",
+                    "17世紀半ば以降、藩の財政難を補うために蔵米支給の俸禄制度が廃止され、すべての藩で家臣が農村に居住する地方知行制へと戻された。",
+                    "藩の軍役や財政はすべて京都の朝廷が直接管理し、大名は年貢をすべて朝廷へ納入していた。"
+                ],
+                explanation: "大名は家老・郡奉行・町奉行などの役人を置いて領内を独自に支配し、17世紀半ばには「地方知行制」から「俸禄制度（蔵米支給）」へと移行して家臣団の城下町集住と官僚化が完成しました。"
+            },
+            {
+                category: "7. 朝廷統制と禁中並公家諸法度・紫衣事件 (No.31)",
+                question: "江戸幕府による朝廷統制に関する説明として、誤っているものはどれか？",
+                correctAnswer: "1627年の紫衣事件で沢庵宗彭らが幕府から処罰されると、後水尾天皇は幕府への抗議の意を示して自ら江戸へ下向し、将軍職を廃止した。",
+                dummyAnswers: [
+                    "京都所司代を置いて朝廷を監察させるとともに、朝廷と幕府の連絡役である公家の「武家伝奏」を通じて朝廷の動向を把握した。",
+                    "1615年制定の『禁中並公家諸法度』（全17条）の第1条では、「天子諸芸能の事、第一御学問也」と定め、天皇に学問・和歌・有職故実の修養を求めた。",
+                    "『禁中並公家諸法度』では「武家の官位は公家当官の外たるべき事」と定めて朝廷の官位授与権を制限し、1627年の紫衣事件では勅許の紫衣を無効として沢庵らを配流したため、1629年に後水尾天皇が退位し明正天皇が即位した。"
+                ],
+                explanation: "紫衣事件（1627〜29年）で幕府が後水尾天皇の勅許を無効として大徳寺の沢庵らを流罪にしたため、後水尾天皇は幕府に無断で退位し、徳川秀忠の孫（和子＝東福門院の子）である明正天皇が即位しました。"
+            },
+            {
+                category: "8. 宗教統制（本末制度・寺請制度・修験道・陰陽道） (No.31)",
+                question: "江戸幕府による寺院・神社および諸宗教の統制に関する説明として、誤っているものはどれか？",
+                correctAnswer: "修験道は幕府によって全面的に禁止され、民間の陰陽道もすべて廃絶されたため、江戸時代には山伏や陰陽師は存在しなかった。",
+                dummyAnswers: [
+                    "寺社奉行の監督のもと、本山が末寺を統制する「本山・末寺制度（本末制度）」を確立し、1665年には諸宗寺院法度・諸社禰宜神主法度を制定した。",
+                    "キリスト教や日蓮宗不受布施派を禁圧するため、すべての民衆をいずれかの寺院の檀家とさせる「寺請制度」を設け、宗門改め・宗旨人別帳・寺請証文によって民衆を把握した。",
+                    "修験道は天台系の本山派（聖護院門跡統括）と真言系の当山派（醍醐寺門跡統括）に編成され、民間の陰陽道はかつての安倍氏である土御門家が統括した。"
+                ],
+                explanation: "修験道は天台系の本山派（聖護院門跡）と真言系の当山派（醍醐寺門跡）に組織化され、民間の陰陽道は安倍氏の流れをくむ土御門家が統括して幕府の宗教統制下に組み込まれました。"
+            },
+            {
+                category: "9. 近世の身分制度と身分的周縁・賤民制 (No.31)",
+                question: "江戸時代の身分制度に関する説明として、誤っているものはどれか？",
+                correctAnswer: "農民・町人にも苗字（名字）の公称と帯刀の特権が広く認められており、武士との間に身分上の区別はほとんどなかった。",
+                dummyAnswers: [
+                    "支配者である武士（人口の約7%）には苗字・帯刀や切捨御免などの特権が認められ、人口の約80%を占める農民（百姓）と約10%の工・商（町人）が被支配身分とされた。",
+                    "一般的な僧侶・神職・修験者・陰陽師などの宗教者や、儒者・医者などの知識人、人形遣い・役者・講釈師などの芸能者は「身分的周縁」に属した。",
+                    "幕府や領主によって居住地や衣服・髪型などで区別され差別された人々として、皮革製造や行刑役などを担った「かわた（長吏・えた）」や、村・町の番人や清掃・芸能などを担った「非人」が存在した。"
+                ],
+                explanation: "「苗字・帯刀」および「切捨御免」は支配身分である武士の特権であり、原則として百姓・町人には認められませんでした。"
+            },
+            {
+                category: "10. 農村の支配組織と村方三役・階層構成 (No.31)",
+                question: "江戸時代の農村の支配組織と農民の階層構成に関する説明として、誤っているものはどれか？",
+                correctAnswer: "村方三役（名主・組頭・百姓代）はすべて江戸から派遣された旗本が就任し、水呑百姓が村の運営と村入用の負担を担った。",
+                dummyAnswers: [
+                    "幕領では郡代・代官、藩領では郡奉行・代官の支配のもと、村の運営は有力な本百姓から選ばれる「村方三役」（名主〔関西では庄屋・東北では肝煎〕・組頭・百姓代）が中心となって行った。",
+                    "検地帳に登録されて田畑・屋敷地を占有し、年貢・諸役や村入用を負担する自立した農民を「本百姓（高持百姓）」と呼んだ。",
+                    "検地帳に記載されない小作農は「水呑百姓（無高）」、有力農民に隷属する農民は「名子・被官」と呼ばれた。"
+                ],
+                explanation: "村方三役（名主〔庄屋・肝煎〕・組頭・百姓代）は村内の有力な「本百姓」から選ばれ、本百姓が寄合や村法（村掟）を通じて村を運営しました。"
+            },
+            {
+                category: "11. 村請制・五人組・村の自治機能 (No.31)",
+                question: "江戸時代の農村における「村請制」と「五人組」などの自治機能に関する説明として、正しいものはどれか？",
+                correctAnswer: "領主は年貢・諸役を村単位で一括して割り当て村の連帯責任で納入させる「村請制」をとり、近隣数戸で構成される「五人組」に年貢納入や治安維持の連帯責任・相互検察・相互扶助を担わせた。",
+                dummyAnswers: [
+                    "年貢は領主の代官が農民一人ひとりから個別に直接徴収しており、村単位で年貢を請け負う仕組みは存在しなかった。",
+                    "「五人組」とは全国の有力大名5家が交代で老中を務める幕府の最高合議機関のことである。",
+                    "「村八分」とは村の入会地や用水を8つの集落で均等に分割して私有地化する制度のことである。"
+                ],
+                explanation: "幕藩領主は「村請制」によって年貢・諸役を村単位で課し、「五人組」による連帯責任・相互検察・相互扶助を利用しました。また村内では入会地や用水の共同管理、結（ゆい）・もやいなどの共同労働が行われ、村法違反者には「村八分」などの制裁が科されました。"
+            },
+            {
+                category: "12. 近世の貢租（本途物成・小物成・高掛物・助郷役） (No.31)",
+                question: "江戸時代の農民に課された貢租（年貢・諸役）の種類に関する説明として、誤っているものはどれか？",
+                correctAnswer: "「小物成（こものなり）」とは田畑・屋敷地に課される中心的な年貢であり、必ず金貨または銀貨で納めることが義務づけられていた。",
+                dummyAnswers: [
+                    "「本途物成（本年貢）」は田畑・屋敷地に課される中心的な税であり、原則として米納であった。",
+                    "「小物成（小年貢）」は山林・原野・河海の収益や副業・特産物などに課される雑税である。",
+                    "村高を基準に課される付加税を「高掛物」、1国単位で課される臨時の夫役を「国役」、宿駅や付近の農村に人馬を供給させる負担を「伝馬役・助郷役」という。"
+                ],
+                explanation: "田畑・屋敷地に課される中心的な年貢（原則米納）は「本途物成（本年貢）」です。「小物成」は山野河海の用益や副業・手工業などに課される雑税（小年貢）を指します。"
+            },
+            {
+                category: "13. 徴税法の変化（検見法から定免法へ） (No.31)",
+                question: "江戸時代における本途物成（本年貢）の年貢高の決定方法の変化に関する説明として、正しいものはどれか？",
+                correctAnswer: "江戸時代初期は毎年役人が作柄を実地検査して年貢高を決める「検見法（けみほう）」が行われたが、享保期以降は過去数年間の収穫量の平均をもとに一定期間同じ年貢率を適用する「定免法（じょうめんほう）」へと移行した。",
+                dummyAnswers: [
+                    "江戸時代初期は定免法が行われていたが、享保の改革以降は毎年収穫量を実地調査する検見法へ全面的に切り替えられた。",
+                    "検見法とは農民が自己申告した収穫量の1割を納める制度であり、定免法とは豊作の年だけ年貢を免除する制度である。",
+                    "江戸時代を通じて年貢率は常に100%に固定されており、作柄や過去の実績による調整は一切行われなかった。"
+                ],
+                explanation: "初期の「検見法」（毎年の作柄検査による課税）は役人の不正や徴税コスト増を招いたため、8代将軍徳川吉宗の享保期以降は過去数年間の平均収穫高から一定年限の年貢率を固定する「定免法」が普及しました。"
+            },
+            {
+                category: "14. 本百姓体制維持のための農民統制策 (No.31)",
+                question: "寛永の飢饉などを背景に、江戸幕府が「本百姓体制（小農民経営）」を維持するために発布した一連の農民統制策に関する説明として、誤っているものはどれか？",
+                correctAnswer: "1643年の「田畑永代売買の禁止令」により、農民が田畑を自由に売買して土地を集積することを奨励し、大地主の育成を図った。",
+                dummyAnswers: [
+                    "1643年に「田畑永代売買の禁止令」を出して田畑の自由な売買・処分を禁じ、本百姓が土地を失って水呑百姓に転落するのを防ごうとした。",
+                    "「田畑勝手作りの禁」を出して、年貢米の確保のために本田畑へたばこ・木綿・菜種などの商品作物を自由に作付けすることを制限した。",
+                    "1649年の「慶安の触書」で農作業の心得や衣食住の質素倹約を細かく指示し、さらに「分地制限令」を出して遺産分割による経営規模の細分化を防止した。"
+                ],
+                explanation: "「田畑永代売買の禁止令」（1643年）は、富農や商人への土地集中と本百姓の没落（水呑化）を防ぐために、田畑の永代売買を禁止した法令です！"
+            },
+            {
+                category: "15. 町人支配の機構と町政運営 (No.31)",
+                question: "江戸や大坂など幕府直轄都市における「町人支配」の仕組みに関する説明として、誤っているものはどれか？",
+                correctAnswer: "江戸や大坂の都市住民は、地主・家持だけでなく、借地人の地借や借家人の店借もすべて対等に町政運営に参加する権利をもっていた。",
+                dummyAnswers: [
+                    "町奉行の支配のもと、江戸では町年寄—名主、大坂では惣年寄—町年寄という町役人を通じて町人が統治された。",
+                    "各町では「町法（町掟）」が定められ、月行事などが輪番で町政の実務にあたった。",
+                    "町政に参加する正式な「町人」は土地・家屋を所有する「地主・家持」に限られ、「地借（じがり）」や「店借（たながり）」には町政参加権がなかった。"
+                ],
+                explanation: "都市の住民のうち正式な「町人」として町政に参加し、町入用や町人足役を負担したのは「地主・家持」に限られ、借地人の「地借」や借家人の「店借」には町政参加権がありませんでした。"
+            },
+            {
+                category: "16. 町人の負担と営業税（運上・冥加・地子免除） (No.31)",
+                question: "江戸時代の都市の町人に課された税や負担に関する説明として、正しいものはどれか？",
+                correctAnswer: "三都（江戸・京都・大坂）などの町屋敷では原則として宅地税である「地子（じし）」が免除される一方、町人足役や、商工業の営業に対して定率で課される「運上」・免許の謝礼として納める「冥加」が課された。",
+                dummyAnswers: [
+                    "江戸や大坂の町人は毎年田畑の本途物成と同じ率の米納年貢を課され、運上や冥加は一切免除されていた。",
+                    "「運上」とは町人が土地を借りる際に地主に支払う家賃のことであり、「冥加」とは農民が宿場に馬を差し出す夫役のことである。",
+                    "都市の町人には防火や清掃などの町人足役は一切課されず、すべて旗本と御家人が直接作業を行っていた。"
+                ],
+                explanation: "都市繁栄策として三都などの町屋敷は「地子（宅地税）」が免除されましたが、町人（地主・家持）には「町人足役」が課され、営業に対しては定率税の「運上」や献納金・免許料である「冥加」が課されました。"
+            },
+            {
+                category: "17. 『武家諸法度（寛永令）』史料読解 (No.31)",
+                question: "1635年制定の『武家諸法度（寛永令）』（御触書寛保集成）の一節「一大名小名、在江戸交替、相定ル所也。毎歳夏四月中参勤致スベシ。従者ノ員数近来甚ダ多シ、且ハ国郡ノ費、且ハ人民ノ労也。向後其ノ相応ヲ以テ、之ヲ減少スベシ。一五百石以上ノ船停止ノ事。」から読み取れる内容として、誤っているものはどれか？",
+                correctAnswer: "大名が参勤交代で江戸へ上る際は、幕府の威光を示すためにできる限り大勢の従者を連れて行くよう義務づけている。",
+                dummyAnswers: [
+                    "大名・小名の在江戸交替（参勤交代）の時期を「毎年夏4月中」と定めている。",
+                    "参勤交代の従者の人数が近年非常に多く、領国の出費や人民の労苦となっているため、今後は身分相応に減少させるよう命じている。",
+                    "米500石（約75トン）以上を積むことができる大型船の建造・所持を禁止している。"
+                ],
+                explanation: "史料には「従者ノ員数近来甚ダ多シ、且ハ国郡ノ費、且ハ人民ノ労也。向後其ノ相応ヲ以テ、之ヲ減少スベシ」とあり、過大な行列による領国と人民の負担を抑えるため従者数の削減を命じています。"
+            },
+            {
+                category: "18. 『禁中並公家諸法度』史料読解 (No.31)",
+                question: "1615年制定の『禁中並公家諸法度』（大日本史料）の条文内容に関する説明として、誤っているものはどれか？",
+                correctAnswer: "天皇は政治の実権を握るためにまず武芸と兵法を第一に学ぶべきであり、三公（太政大臣・左大臣・右大臣）よりも親王の席次を常に上位とするよう定めている。",
+                dummyAnswers: [
+                    "「天子諸芸能の事、第一御学問也」と定め、天皇に対して政務ではなく学問・和歌・有職故実の修養を第一とするよう求めている。",
+                    "「三公の下親王」と定め、太政大臣・左大臣・右大臣の座位を親王よりも上位に位置づけている。",
+                    "「武家の官位は公家当官の外たるべき事」と定めるとともに、近年みだりに紫衣の勅許が出されて官寺の席次を乱しているとして紫衣授与を厳しく制限している。"
+                ],
+                explanation: "『禁中並公家諸法度』では「天子諸芸能の事、第一御学問也」「三公の下親王」と定められており、天皇を学問・文化の世界に閉じ込め、朝廷内の席次や官位・紫衣授与に幕府が介入する根拠となりました。"
+            },
+            {
+                category: "19. 江戸時代初期の重要出来事の年代配列 (No.31)",
+                question: "次の①〜④の出来事を年代の古い順に正しく並べたものはどれか？\n① 武家諸法度（寛永令）の発布　② 江戸幕府の開設　③ 田畑永代売買の禁止令　④ 大坂夏の陣・一国一城令・禁中並公家諸法度",
+                correctAnswer: "② → ④ → ① → ③",
+                dummyAnswers: [
+                    "② → ① → ④ → ③",
+                    "④ → ② → ① → ③",
+                    "② → ④ → ③ → ①"
+                ],
+                explanation: "②江戸幕府開設（1603年）→ ④大坂夏の陣・一国一城令・武家諸法度（元和令）・禁中並公家諸法度（1615年）→ ①武家諸法度（寛永令）（1635年）→ ③田畑永代売買の禁止令（1643年）の順です。"
+            },
+            {
+                category: "20. プリントNo.31 総合確認問題 (No.31)",
+                question: "プリントNo.31「江戸幕府の支配体制」の内容を総括した説明として、最も適切なものはどれか？",
+                correctAnswer: "幕府は直参・直轄領・貨幣鋳造権を基盤に、大名・朝廷・寺社を各種法度や寺請制度で統制し、厳格な身分制度のもとで農村では村請制・五人組、都市では町法と地主・家持中心の町政を通じて強固な幕藩体制を確立した。",
+                dummyAnswers: [
+                    "幕府はすべての大名領を没収して全国を代官の直接支配とし、寺請制度を廃止してキリスト教と仏教の自由な布教を認めた。",
+                    "幕府は朝廷に軍事・外交の実権を返上して京都に幕府を置き、農民には土地の自由売買と武器の所持を無制限に許可した。",
+                    "江戸時代の農村はすべて地方知行制の武士が直接耕作を行い、都市の町人はすべて田畑の本途物成を米で納めていた。"
+                ],
+                explanation: "プリントNo.31の全体像は、①幕藩体制の成立と幕府の権力基盤・機構、②大名・朝廷・宗教の統制、③厳格な身分制と農民・町人支配および税制の3つの柱から成り立っています。"
+            }
+        ];
+
+        // State variables
+        let quizData = [];
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let correctNum = 0;
+        let combo = 0;
+        let isAnswered = false;
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const mnemonicsModal = document.getElementById('mnemonics-modal');
+
+        // Fisher-Yates Shuffle Utility
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Initialize and randomize quiz questions & options
+        function prepareQuizData() {
+            const shuffledQuestions = shuffleArray(rawQuizData);
+            
+            quizData = shuffledQuestions.map(q => {
+                const allOptions = [q.correctAnswer, ...q.dummyAnswers];
+                const shuffledOptions = shuffleArray(allOptions);
+                const correctIndex = shuffledOptions.indexOf(q.correctAnswer);
+
+                return {
+                    category: q.category,
+                    question: q.question,
+                    options: shuffledOptions,
+                    answer: correctIndex,
+                    explanation: q.explanation
+                };
+            });
+        }
+
+        function startQuiz() {
+            sound.init();
+            prepareQuizData();
+
+            currentQuestionIdx = 0;
+            score = 0;
+            correctNum = 0;
+            combo = 0;
+            isAnswered = false;
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            updateScoreDisplay();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const q = quizData[currentQuestionIdx];
+
+            // Progress bar
+            const progressPct = ((currentQuestionIdx + 1) / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+            document.getElementById('question-number').textContent = `Q.${currentQuestionIdx + 1} / ${quizData.length}`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+
+            // Reset explanation card & next button
+            document.getElementById('explanation-card').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            // Render option buttons
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3.5 md:p-4 rounded-xl border border-gray-200 bg-white hover:bg-teal-50 hover:border-teal-300 font-bold text-xs md:text-sm text-gray-700 transition-all flex items-center justify-between shadow-sm group';
+                btn.onclick = () => checkAnswer(idx);
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-slate-100 group-hover:bg-teal-800 group-hover:text-white text-gray-500 font-bold text-xs flex items-center justify-center transition-colors shrink-0">
+                            ${idx + 1}
+                        </span>
+                        <span>${optText}</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-teal-800 transition-colors ml-2"></i>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = quizData[currentQuestionIdx];
+            const isCorrect = (selectedIndex === q.answer);
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-teal-50', 'hover:border-teal-300');
+
+                if (idx === q.answer) {
+                    btn.classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-green-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-rose-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                }
+            });
+
+            const explanationCard = document.getElementById('explanation-card');
+            const resultIcon = document.getElementById('result-icon');
+            const resultText = document.getElementById('result-text');
+            const explanationText = document.getElementById('explanation-text');
+
+            if (isCorrect) {
+                sound.playCorrect();
+                score += 100 / quizData.length;
+                correctNum++;
+                combo++;
+
+                resultIcon.className = 'fa-solid fa-circle-check text-green-400 text-xl';
+                resultText.textContent = '正解！素晴らしい！';
+                resultText.className = 'font-extrabold text-sm md:text-base text-green-300';
+            } else {
+                sound.playWrong();
+                combo = 0;
+
+                resultIcon.className = 'fa-solid fa-circle-xmark text-rose-400 text-xl';
+                resultText.textContent = `不正解... 正解は「${q.options[q.answer]}」`;
+                resultText.className = 'font-extrabold text-sm md:text-base text-rose-300';
+            }
+
+            explanationText.textContent = q.explanation;
+            explanationCard.classList.remove('hidden');
+
+            updateScoreDisplay();
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('current-score').textContent = Math.round(score);
+            const comboBadge = document.getElementById('combo-badge');
+            if (combo > 1) {
+                document.getElementById('combo-count').textContent = combo;
+                comboBadge.classList.remove('hidden');
+            } else {
+                comboBadge.classList.add('hidden');
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            sound.playFinish();
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const finalScoreVal = Math.round(score);
+            document.getElementById('final-score').textContent = finalScoreVal;
+            document.getElementById('correct-count-text').textContent = `${quizData.length}問中 ${correctNum}問 正解`;
+
+            const rankEl = document.getElementById('result-rank');
+            const commentEl = document.getElementById('result-comment');
+            const badgeEl = document.getElementById('result-badge');
+
+            if (finalScoreVal === 100) {
+                rankEl.textContent = '🏆 SSSランク：江戸幕府の支配体制 完全マスター！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-crown"></i>';
+                commentEl.innerHTML = 'パーフェクト達成！幕藩体制の成立・各種法度・宗教統制から、身分制・村請制・貢租・都市の仕組みまで完璧にマスターしました！';
+            } else if (finalScoreVal >= 80) {
+                rankEl.textContent = '🥇 Sランク：合格点達成！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-teal-100 text-teal-800 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-award"></i>';
+                commentEl.innerHTML = '素晴らしい成績です！大名・朝廷・宗教統制のポイントや、農民・町人支配と税制の違いがしっかり身についています！';
+            } else if (finalScoreVal >= 60) {
+                rankEl.textContent = '🥈 Aランク：あと一歩！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-600 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-medal"></i>';
+                commentEl.innerHTML = '基本はバッチリです！下の「プリント31要点まとめ」ボタンから、元和令と寛永令の違いや貢租の種類を再確認しましょう！';
+            } else {
+                rankEl.textContent = '🥉 Bランク：復習しよう！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-slate-100 text-slate-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-book-open"></i>';
+                commentEl.innerHTML = 'プリントNo.31をもう一度チェック！①幕藩体制の成立と機構、②大名・朝廷・宗教統制、③身分制と農民・町人支配の3ブロックに分けて整理しよう！';
+            }
+        }
+
+        function toggleMnemonicsModal() {
+            mnemonicsModal.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
